@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MILAN</string>
+    <string name="title_activity_main">MILAN</string>
+    <string name="package_name">com.milan.app</string>
+    <string name="custom_url_scheme">com.milan.app</string>
+</resources>

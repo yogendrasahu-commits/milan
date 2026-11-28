@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="milanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C92B50" />
+      <stop offset="50%" stop-color="#801B31" />
+      <stop offset="100%" stop-color="#4A0E1A" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4E7B3" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+  </defs>
+  <!-- Background soft circle -->
+  <circle cx="50" cy="50" r="48" fill="url(#milanGrad)" />
+  <!-- Milan Infinity Heart Knot -->
+  <path d="M50 72 C30 54 18 42 18 30 C18 19 26 12 36 12 C43 12 48 16 50 20 C52 16 57 12 64 12 C74 12 82 19 82 30 C82 42 70 54 50 72 Z" fill="white" opacity="0.95" />
+  <!-- Inner intertwined gold arc symbolizing Milan (Union / Meeting) -->
+  <path d="M40 32 C45 26 55 26 60 32 C65 38 60 48 50 58 C40 48 35 38 40 32 Z" fill="url(#goldGrad)" opacity="0.85" />
+</svg>

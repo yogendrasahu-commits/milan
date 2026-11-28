@@ -1,0 +1,459 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+  }
+
+  body {
+    padding-top: var(--sat);
+    padding-left: var(--sal);
+    padding-right: var(--sar);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Hide scrollbars for clean mobile swiping */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D Visual System & Luxury Gradients */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+
+.translate-z-30 {
+  transform: translateZ(30px);
+}
+
+.translate-z-50 {
+  transform: translateZ(50px);
+}
+
+/* 3D Interactive Card Lift */
+.card-3d {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.card-3d:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-2deg) scale(1.02);
+  box-shadow: 0 25px 50px -12px rgba(107, 23, 40, 0.25), 0 0 25px rgba(225, 91, 126, 0.15);
+}
+
+/* 3D Floating Animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(14px) rotate(-1.5deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shimmer-3d {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+
+/* Glassmorphism Luxury Sheen */
+.glass-luxury {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass-luxury {
+  background: rgba(18, 12, 19, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(225, 91, 126, 0.12);
+}
+
+/* 3D Map Pin Styling */
+.map-pin-3d {
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.map-pin-3d:hover {
+  transform: translateY(-6px) scale(1.12);
+}
+
+/* Luxury Modern UI Enhancements */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-radar-pulse {
+  animation: radar-pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Ambient Glow Utilities */
+.glow-rose {
+  box-shadow: 0 0 25px -3px rgba(225, 91, 126, 0.4), 0 0 10px -2px rgba(225, 91, 126, 0.25);
+}
+
+.glow-purple {
+  box-shadow: 0 0 25px -3px rgba(168, 85, 247, 0.4), 0 0 10px -2px rgba(168, 85, 247, 0.25);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 25px -3px rgba(16, 185, 129, 0.4), 0 0 10px -2px rgba(16, 185, 129, 0.25);
+}
+
+/* Mesh Gradient Backgrounds */
+.bg-mesh-dark {
+  background-color: #08040a;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(128, 0, 32, 0.35) 0px, transparent 55%),
+    radial-gradient(at 100% 0%, rgba(225, 91, 126, 0.25) 0px, transparent 55%),
+    radial-gradient(at 50% 100%, rgba(88, 28, 135, 0.3) 0px, transparent 55%),
+    radial-gradient(at 50% 50%, rgba(168, 85, 247, 0.08) 0px, transparent 65%);
+}
+
+.bg-mesh-light {
+  background-color: #0b060d;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(107, 23, 40, 0.4) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(225, 91, 126, 0.25) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(59, 7, 100, 0.35) 0px, transparent 50%);
+}
+
+/* 3D Glassmorphism & Holographic Panels */
+.glass-3d-card {
+  background: rgba(18, 10, 24, 0.82);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 25px rgba(225, 91, 126, 0.15);
+}
+
+.glass-3d-pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* 3D Profile Aura Glows */
+.aura-crimson {
+  box-shadow: 0 0 45px -5px rgba(225, 91, 126, 0.45), 0 0 15px rgba(225, 91, 126, 0.25);
+  border-color: rgba(225, 91, 126, 0.4) !important;
+}
+
+.aura-violet {
+  box-shadow: 0 0 45px -5px rgba(168, 85, 247, 0.45), 0 0 15px rgba(168, 85, 247, 0.25);
+  border-color: rgba(168, 85, 247, 0.4) !important;
+}
+
+.aura-emerald {
+  box-shadow: 0 0 45px -5px rgba(16, 185, 129, 0.45), 0 0 15px rgba(16, 185, 129, 0.25);
+  border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+.aura-champagne {
+  box-shadow: 0 0 45px -5px rgba(245, 158, 11, 0.45), 0 0 15px rgba(245, 158, 11, 0.25);
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+/* Animated Soundwave Equalizer */
+@keyframes eq-bounce-1 {
+  0%, 100% { height: 6px; }
+  50% { height: 22px; }
+}
+
+@keyframes eq-bounce-2 {
+  0%, 100% { height: 18px; }
+  50% { height: 8px; }
+}
+
+@keyframes eq-bounce-3 {
+  0%, 100% { height: 10px; }
+  50% { height: 26px; }
+}
+
+@keyframes eq-bounce-4 {
+  0%, 100% { height: 24px; }
+  50% { height: 12px; }
+}
+
+.animate-eq-1 { animation: eq-bounce-1 0.8s ease-in-out infinite; }
+.animate-eq-2 { animation: eq-bounce-2 0.7s ease-in-out infinite; }
+.animate-eq-3 { animation: eq-bounce-3 0.9s ease-in-out infinite; }
+.animate-eq-4 { animation: eq-bounce-4 0.75s ease-in-out infinite; }
+
+/* 3D Specular Sheen Glare Effect */
+.specular-glare {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+}
+
+/* ====================================================================
+   VISIONOS SPATIAL OBSIDIAN GLASS DESIGN SYSTEM
+   Luminous frosted obsidian surfaces, liquid chrome edges, and tactile pills
+   ==================================================================== */
+
+.spatial-glass-dock {
+  background: rgba(8, 4, 14, 0.82);
+  backdrop-filter: blur(36px);
+  -webkit-backdrop-filter: blur(36px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 
+    0 24px 60px rgba(0, 0, 0, 0.85),
+    0 0 35px rgba(225, 91, 126, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spatial-glass-dock:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 
+    0 30px 70px rgba(0, 0, 0, 0.9),
+    0 0 45px rgba(225, 91, 126, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.spatial-top-island {
+  background: rgba(8, 4, 14, 0.85);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(225, 91, 126, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.spatial-spark-orb {
+  background: radial-gradient(circle at 35% 30%, #fb7185 0%, #e11d48 40%, #881337 100%);
+  box-shadow: 
+    0 0 25px rgba(244, 63, 94, 0.7),
+    0 8px 16px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.spatial-spark-orb:hover {
+  box-shadow: 
+    0 0 35px rgba(244, 63, 94, 0.9),
+    0 10px 20px rgba(0, 0, 0, 0.5),
+    inset 0 2px 6px rgba(255, 255, 255, 0.7);
+}
+
+.spatial-tab-active {
+  background: linear-gradient(135deg, rgba(225, 91, 126, 0.24) 0%, rgba(139, 92, 246, 0.22) 100%);
+  border: 1px solid rgba(225, 91, 126, 0.5);
+  box-shadow: 
+    0 0 20px rgba(225, 91, 126, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.spatial-sheet {
+  background: rgba(10, 5, 16, 0.92);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 
+    0 35px 80px rgba(0, 0, 0, 0.95),
+    0 0 50px rgba(225, 91, 126, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ====================================================================
+   LEAFLET MAP & OLA/UBER STYLE STREET CARTOGRAPHY
+   ==================================================================== */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.5rem;
+  z-index: 10;
+  background-color: #0c0812;
+  font-family: inherit;
+}
+
+.custom-user-marker, 
+.custom-person-marker, 
+.custom-reel-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Smooth zoom tile fading */
+.leaflet-tile {
+  filter: contrast(102%) brightness(98%);
+}
+
+.dark-tiles .leaflet-tile {
+  filter: brightness(90%) contrast(105%);
+}
+
+/* Hide default leaflet attribution watermark to keep it clean */
+.leaflet-control-attribution {
+  background: rgba(10, 6, 16, 0.6) !important;
+  color: #94a3b8 !important;
+  font-size: 9px !important;
+  backdrop-filter: blur(8px);
+  border-radius: 8px 0 0 0;
+  padding: 2px 6px !important;
+}
+.leaflet-control-attribution a {
+  color: #f43f5e !important;
+}
+
+/* ====================================================================
+   MILANLY SIGNATURE NEON-PINK & DEEP-VIOLET DESIGN SYSTEM
+   Pixel-perfect match for Milanly luxury dark dashboard
+   ==================================================================== */
+
+.milanly-bg {
+  background-color: #0d0317;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(255, 45, 117, 0.18) 0px, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.16) 0px, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(255, 45, 117, 0.12) 0px, transparent 45%),
+    radial-gradient(circle at 75% 65%, rgba(236, 72, 153, 0.1) 0px, transparent 35%);
+  background-attachment: fixed;
+}
+
+.milanly-card {
+  background: rgba(26, 7, 43, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 45, 117, 0.28);
+  box-shadow: 
+    0 12px 35px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(255, 45, 117, 0.12);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.milanly-card:hover {
+  border-color: rgba(255, 45, 117, 0.45);
+  box-shadow: 
+    0 16px 45px rgba(0, 0, 0, 0.75),
+    0 0 25px rgba(255, 45, 117, 0.22);
+}
+
+.milanly-btn-primary {
+  background: linear-gradient(135deg, #ff2d75 0%, #d81b60 50%, #ad1457 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 16px rgba(255, 45, 117, 0.55);
+  transition: all 0.2s ease;
+}
+
+.milanly-btn-primary:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 0 24px rgba(255, 45, 117, 0.75);
+}
+
+.milanly-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.milanly-glow-pink {
+  box-shadow: 0 0 20px rgba(255, 45, 117, 0.45);
+}
+
+.font-script {
+  font-family: 'Dancing Script', 'Playfair Display', cursive, serif;
+}
+
+.font-serif-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
